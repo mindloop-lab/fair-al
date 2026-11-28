@@ -1,3 +1,7 @@
+# cmpb-rev2-v1.0.2
+
+Align the public R2 code and analysis records with submission package v4.2.2.
+
 ## 2026-11-28 — second revision, adaptive baseline and full-pool sensitivity (candidate: cmpb-rev2-v1.0.2)
 
 Release candidate prepared for the second revision of CMPB-D-26-04362. Not published at the time of

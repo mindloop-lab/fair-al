@@ -7,21 +7,22 @@
 # min(k, |U|)), Adaptive because its scope is set to "pool". Partitions, classifiers, seeds, budget, batch
 # size and target are identical to the main matrix, so the only changed factor is the candidate scope.
 #
-# 2 datasets x 3 classifiers x 10 seeds, three acquisition rules per run = 6 runs, 60 seed-level cells.
+# 2 datasets x 3 classifiers x 10 seeds, three acquisition rules per run = 6 runs and 180 method–seed cells.
 set -euo pipefail
 
-# Paths come from the caller so the script carries no host-specific prefix. BASE defaults to the
-# repository root (this file lives in scripts/); R2_PY, R2_SRC and R2_DATA can be overridden.
-BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PKG="$(cd "$HERE/.." && pwd)"
 PY="${R2_PY:-python3}"
-SRC="${R2_SRC:-$BASE/src}"
-DATA="${R2_DATA:-$BASE/data}"
-OUT="${R2_OUT:-$BASE/results_pool}"
+SRC="${R2_SRC:-$PKG/src}"
+DATA="${R2_DATA:-$PKG/data}"
+OUT="${R2_OUT:-$PKG/results_pool_rerun}"
 LOG="$OUT/pool_run.log"
-mkdir -p "$OUT"
-if [ ! -d "$SRC/baalexp" ]; then echo "error: no source package at $SRC (set R2_SRC)" >&2; exit 2; fi
-if [ ! -d "$DATA" ]; then echo "error: no data directory at $DATA (set R2_DATA; see the README)" >&2; exit 2; fi
-export PYTHONPATH="$SRC"
+
+if [ ! -d "$SRC/baalexp" ] || [ ! -d "$DATA" ]; then
+  echo "error: expected baalexp sources under $SRC and feature matrices under $DATA (see README)" >&2
+  exit 2
+fi
+"$PY" -c 'import numpy, pandas, scipy, sklearn'
 mkdir -p "$OUT"
 
 run() {

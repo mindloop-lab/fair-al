@@ -1,50 +1,11 @@
 {
-  "release_tag": "cmpb-rev1-v1.0.1",
-  "release_status": "pre-publication build snapshot; consult the GitHub release for current publication status",
-  "release_date": "2026-11-13",
-  "supersedes": "cmpb-rev1-v1",
-  "repository": {
-    "id": 1456286167,
-    "planned_name": "mindloop-lab/fair-al",
-    "current_name": "mindloop-lab/fair-al-cmpb-26-04362",
-    "planned_url": "https://github.com/mindloop-lab/fair-al",
-    "current_url": "https://github.com/mindloop-lab/fair-al-cmpb-26-04362",
-    "rename_executed": false,
-    "note": "the rename is a separate, later step; the planned URL is not live yet"
-  },
-  "identifiers": {
-    "python_package_version": "0.8.0",
-    "release_tag": "cmpb-rev1-v1.0.1",
-    "doi": null,
-    "zenodo_record": null
-  },
-  "source": {
-    "base_public_commit": "1c0433e0ecafdf2f817dc5af9811765efee4e224",
-    "base_release_tag": "cmpb-rev1-v1",
-    "reviewer_package": {
-      "name": "FAIRAL_code_reviewer_candidate_v4.zip",
-      "sha256": "bec22cac0f54d84e506f373f68a03665d41b451f9eb9b046f47b4d733c52afe8",
-      "bytes": 203823
-    },
-    "development_commit": "70ef6b5 (the commit whose tree passed the 2026-11-12 acceptance; later commits add release documents only)",
-    "note": "the development commit is the origin of the code, not the commit of this public release"
-  },
-  "licences": {
-    "code_and_documentation": "Apache-2.0",
-    "results_evidence_asset": "CC BY 4.0",
-    "copyright_holder": "Zongqing Chen, Chongqing Normal University, Chongqing, China",
-    "not_covered": "ABIDE and every ABIDE-derived feature table, which remain subject to the ABIDE data-use terms and are not redistributed"
-  },
-  "verification": {
-    "code_files_identical_to_v4": 46,
-    "code_files_normalised_only": [
-      "plan/comparisons_manifest.csv"
-    ],
-    "python_files": 34,
-    "plan_rows": 514,
-    "text_files_normalised_to_lf": 1,
-    "code_files_compared_with_v4": 47
-  },
-  "distribution_authorized": true,
-  "metadata_scope": "The repository rename and publication flags describe build time. Subsequent publication facts are recorded externally without moving an existing tag."
+  "repository": "https://github.com/mindloop-lab/fair-al",
+  "release_tag": "cmpb-rev2-v1.0.2",
+  "release_page": "https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev2-v1.0.2",
+  "scope": "FAIR-AL, CMPB-D-26-04362, second revision",
+  "reference_reproducibility_zip_sha256": "930ea59b291f2bcf6e2b4fe9ec8bf7fe7a793a137a09097fc180c91394a3cb79",
+  "historical_first_revision_doi": "10.5281/zenodo.24189798",
+  "release_doi": null,
+  "code_license": "Apache-2.0",
+  "result_records_license_as_documented_by_maintainer": "CC-BY-4.0"
 }

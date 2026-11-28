@@ -110,9 +110,15 @@ def n0_range(file: str, strat: str) -> tuple[int, int]:
 
 
 
-SENS = Path(os.environ.get("R2_SENS", str(BASE / "results_pool" / "SENSITIVITY_S22.csv")))
-POOL = Path(os.environ.get("R2_POOL", str(BASE / "results_pool")))
-ARCH = Path(os.environ.get("R2_ARCHIVE", str(BASE.parent / "results_as_submitted")))  # author archive, not shipped
+SENS = Path(os.environ.get("R2_SENS", str(BASE / "results_pool" / "SENSITIVITY_S24.csv")))
+ARCH = Path(os.environ.get("R2_SUBMISSION_ENV", BASE / "environment" / "original"))
+REVISION_ENV = Path(os.environ.get("R2_REVISION_ENV", BASE / "environment" / "revision"))
+
+
+def pool_contrasts() -> list[dict]:
+    path = SENS.with_name("POOL_CONTRASTS.csv")
+    with path.open(encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
 
 
 def sens_rows() -> list[dict]:
@@ -120,7 +126,7 @@ def sens_rows() -> list[dict]:
 
 
 def sens_zero_count() -> int:
-    return sum(1 for r in sens_rows() if r["paired_diff"] == "+0.0000")
+    return sum(1 for r in sens_rows() if r["paired_diff"] == "+0.0000" and r["ci_low"] == "NA")
 
 
 def sens_cell(setting: str, strategy: str, metric: str, field: str) -> float:
@@ -148,7 +154,7 @@ def env_version(stage: str, key: str):
     The submission-round records live in the author's archive, not in this package, so the check is skipped
     rather than failed when the archive is absent - a failure would otherwise read as a broken package.
     """
-    files = list((ARCH if stage == "submission" else BASE / "results").glob("*.env.json"))
+    files = list((ARCH if stage == "submission" else REVISION_ENV).glob("*.env.json"))
     files = [x for x in files if x.name != "timing_probe.csv"]
     if not files:
         return None
@@ -229,24 +235,36 @@ CHECKS = [
     ("fits_per_round_sequential", 13,
      lambda: len({int(float(r["round"])) for r in csv.DictReader((RES / "C_ABIDE_A_lr_seq.csv").open(encoding="utf-8"))
                   if r["strategy"] == "adaptive"})),
+    ("pool_ba_contrasts", 24, lambda: len(pool_contrasts())),
+    ("pool_ba_testable", 20, lambda: sum(r["p_raw"] != "NA" for r in pool_contrasts())),
+    ("pool_ba_min_raw_p", 0.1203, lambda: min(float(r["p_raw"]) for r in pool_contrasts() if r["p_raw"] != "NA")),
+    ("pool_ba_min_holm_p", 0.3609, lambda: min(float(r["p_holm"]) for r in pool_contrasts() if r["p_holm"] != "NA")),
     ("sens_zero_diffs", 52, sens_zero_count),
     ("sens_asvm_weighted_ba", -0.0201, lambda: round(sens_cell("ABIDE_A/svm", "baal_weighted", "ba", "paired_diff"), 4)),
-    ("sens_asvm_weighted_ci_low", -0.0495, lambda: round(sens_cell("ABIDE_A/svm", "baal_weighted", "ba", "ci_low"), 4)),
-    ("sens_bsvm_weighted_ba", -0.0109, lambda: round(sens_cell("ABIDE_B/svm", "baal_weighted", "ba", "paired_diff"), 4)),
-    ("timing_pareto_m200", 4.3, lambda: timing_median("FAIR-AL-Pareto", 200)),
+    ("sens_asvm_weighted_ci_low", -0.0541, lambda: sens_cell("ABIDE_A/svm", "baal_weighted", "ba", "ci_low")),
+    ("sens_asvm_weighted_ci_high", 0.0139, lambda: sens_cell("ABIDE_A/svm", "baal_weighted", "ba", "ci_high")),
+    ("sens_bsvm_weighted_ba", -0.0109, lambda: sens_cell("ABIDE_B/svm", "baal_weighted", "ba", "paired_diff")),
+    ("sens_bsvm_weighted_ci_low", -0.0379, lambda: sens_cell("ABIDE_B/svm", "baal_weighted", "ba", "ci_low")),
+    ("sens_bsvm_weighted_ci_high", 0.0160, lambda: sens_cell("ABIDE_B/svm", "baal_weighted", "ba", "ci_high")),
     ("timing_weighted_m200", 3.1, lambda: timing_median("FAIR-AL-Weighted", 200)),
-    ("timing_stratified_m200", 29.8, lambda: timing_median("Stratified uncertainty", 200)),
+    ("timing_stratified_m50", 8.3, lambda: timing_median("Stratified uncertainty", 50)),
     ("timing_uncertainty_m50", 0.016, lambda: timing_median("Uncertainty", 50)),
+    ("timing_uncertainty_m200", 0.022, lambda: timing_median("Uncertainty", 200)),
+    ("timing_adaptive_shortlist_m50", 0.051, lambda: timing_median("Adaptive (shortlist)", 50)),
+    ("timing_adaptive_shortlist_m200", 0.079, lambda: timing_median("Adaptive (shortlist)", 200)),
     ("env_submission_sklearn", "1.9.0", lambda: env_version("submission", "scikit_learn")),
     ("env_revision_sklearn", "1.8.0", lambda: env_version("revision", "scikit_learn")),
 ]
 
 
 out, bad = [], []
+passed, skipped = 0, 0
 for ident, written, fn in CHECKS:
     got = fn()
     if got is None:
-        out.append({"identifier": ident, "written": str(written), "recomputed": "skipped", "match": True})
+        skipped += 1
+        out.append({"identifier": ident, "written": str(written), "recomputed": "", "status": "SKIP",
+                    "reason": "Historical per-run environment JSONs not bundled"})
         continue
     if isinstance(written, str) or isinstance(got, str):
         ok = str(got) == str(written)
@@ -254,7 +272,9 @@ for ident, written, fn in CHECKS:
     else:
         ok = abs(got - written) < 5e-5 or (isinstance(written, int) and int(round(got)) == written)
         written_s, got_s = f"{written:.4f}", f"{got:.4f}"
-    out.append({"identifier": ident, "written": written_s, "recomputed": got_s, "match": ok})
+    out.append({"identifier": ident, "written": written_s, "recomputed": got_s,
+                "status": "PASS" if ok else "FAIL", "reason": ""})
+    passed += int(ok)
     if not ok:
         bad.append((ident, written, got))
 
@@ -263,8 +283,10 @@ with (RES / "NUMBER_RECOMPUTE.csv").open("w", newline="", encoding="utf-8") as f
     w.writeheader()
     w.writerows(out)
 
-print(f"{len(out) - len(bad)}/{len(out)} quoted values reproduce from the result CSVs")
+print(f"{passed} passed, {len(bad)} failed, {skipped} skipped ({len(out)} checks)")
+if skipped:
+    print("Skipped checks require historical environment records.")
 for ident, w_, g in bad:
-    print(f"  MISMATCH {ident}: written {w_:.4f}, recomputed {g:.4f}")
+    print(f"  MISMATCH {ident}: written {w_}, recomputed {g}")
 if bad:
     sys.exit(1)

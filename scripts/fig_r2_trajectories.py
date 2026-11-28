@@ -58,7 +58,7 @@ for strat, label, colour, style, marker, lw, ms in ORDER:
         mean = np.array([np.mean(by[(strat, x)][metric]) for x in xs_m])
         sd = np.array([np.std(by[(strat, x)][metric], ddof=1) for x in xs_m])
         axis.plot(xs_m, mean, style, color=colour, lw=lw, label=label, marker=marker,
-                  markersize=ms, markevery=4, markerfacecolor="none", markeredgewidth=0.7)
+                  markersize=ms + 0.6, markevery=(2, 4) if strat == "adaptive" else 4, markerfacecolor="none", markeredgewidth=0.7)
         axis.fill_between(xs_m, mean - sd, mean + sd, color=colour, alpha=0.12, lw=0)
         for x, m, s in zip(xs_m, mean, sd):
             csv_out.append({"strategy": strat, "queried_size": x, "metric": metric,
@@ -66,17 +66,17 @@ for strat, label, colour, style, marker, lw, ms in ORDER:
 target = float(np.mean(by[("uncertainty", 120)]["t0"]))
 axes[2].axhline(target, ls="--", color="k", lw=1.0)
 axes[2].annotate(f"target {target:.3f}", xy=(120, target), xytext=(-4, 6),
-                 textcoords="offset points", ha="right", fontsize=6.5)
+                 textcoords="offset points", ha="right", fontsize=8.0)
 
-axes[0].set_ylabel("Balanced accuracy", fontsize=7.5)
-axes[1].set_ylabel("Cumulative Q-Bias (TV)", fontsize=7.5)
-axes[2].set_ylabel("Realised group-0 share", fontsize=7.5)
-axes[2].set_xlabel("Cumulative queried samples", fontsize=7.5)
+axes[0].set_ylabel("Balanced accuracy", fontsize=9.5)
+axes[1].set_ylabel("Cumulative Q-Bias (TV)", fontsize=9.5)
+axes[2].set_ylabel("Realised group-0 share", fontsize=9.5)
+axes[2].set_xlabel("Cumulative queried samples", fontsize=9.5)
 for ax in axes:
-    ax.tick_params(labelsize=6.5, length=2)
+    ax.tick_params(labelsize=8.5, length=2)
     ax.grid(alpha=0.25, lw=0.4)
     ax.spines[["top", "right"]].set_visible(False)
-axes[0].legend(fontsize=6.2, frameon=False, loc="lower right", ncol=2)
+axes[0].legend(fontsize=8.1, frameon=False, loc="lower right", ncol=2, columnspacing=1.1)
 fig.tight_layout(pad=0.4)
 
 pdf = OUT / "fig_r2_trajectories_ABIDE_A_lr.pdf"

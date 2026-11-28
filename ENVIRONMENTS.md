@@ -1,3 +1,8 @@
+# Environment notes for the first revision
+
+For the second-revision artifact-verification environment, see environment/verification.json.
+The two historical per-run environment checks are reported as SKIP when their records are absent.
+
 # Environments
 
 Three recordings on purpose: the frozen submission runs, the revision runs, and the

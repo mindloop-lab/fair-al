@@ -24,3 +24,8 @@ logs/*
 .idea/
 .vscode/
 *.swp
+
+# Repeated full-pool experiments are separate from shipped inputs.
+results_pool_rerun/
+figures/
+results_matrix/

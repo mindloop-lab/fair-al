@@ -1,3 +1,7 @@
+# Reproducibility documentation for the first revision
+
+For second-revision analysis, use the commands and scope described in README.md.
+
 # Reproducibility scope and verification provenance
 
 This document separates capabilities, published evidence, and tests performed at different
