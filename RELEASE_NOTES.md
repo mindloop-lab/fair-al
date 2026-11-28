@@ -1,87 +1,57 @@
-# Release notes — cmpb-rev1-v1.0.1 (release-integrity correction)
+# Release notes — cmpb-rev2-v1.0.2 (second revision)
 
-Reference code for the revision of *FAIR-AL: A reproducible active-learning framework for
-auditing demographic query drift in feature-based ASD screening* (manuscript CMPB-D-26-04362,
-revision 1).
+Reference code and summary results for the second revision of *FAIR-AL: A reproducible active-learning
+framework for auditing demographic query drift in feature-based ASD screening* (manuscript
+CMPB-D-26-04362, revision 2).
 
-This release supersedes `cmpb-rev1-v1`. The old tag, commit and assets are retained; its
-release description receives an erratum and a link to this correction. No scientific
-result, statistic, plan entry or source file changes: the difference is packaging and
-licensing.
+**Status of this file: release candidate.** The tag, the commit and the assets named below are fixed by the
+release receipt and only become downloadable after the corresponding author approves publication and the
+release is published.
 
-## Fixed since cmpb-rev1-v1
+`cmpb-rev1-v1.0.1` and the Zenodo archive at https://doi.org/10.5281/zenodo.24189798 remain valid and keep
+their first-revision meaning. **The Zenodo DOI does not cover this release**: it predates the adaptive
+baseline and the full-pool sensitivity analysis added here.
 
-1. **`LICENSE` and `NOTICE` were absent from the repository and from the archive.** The
-   documentation of `cmpb-rev1-v1` declared Apache-2.0 while the licence text was not shipped.
-   Both files are now present in the Git tree and in the archive, and every file is covered by
-   an explicit licence statement.
-2. **Two files failed their own `SHA256SUMS` in a fresh clone** — `MANIFEST.csv` and
-   `plan/comparisons_manifest.csv`. The publishing host normalised CRLF to LF at commit time
-   while the sums were computed on the CRLF working tree, so the committed blobs differed from
-   the hashed bytes. Both files are now written with LF throughout, `.gitattributes` pins the
-   text and binary policy, and the sums were recomputed **after** that normalisation and
-   verified in a fresh clone.
-3. **Contradictory licence statements**: the README opened with "licence pending" while its
-   own licence section said Apache-2.0, and these notes said no licence had been granted.
-   Every statement now reflects the granted licences.
-4. **"No result records" overstated the restriction.** Fourteen aggregate result CSVs are
-   published as a separate release asset under CC BY 4.0. The README now separates what is
-   published (code tree; aggregate CSVs) from what is not (per-run records; ABIDE-derived
-   features, labels, indices, predictions; Figure 1 source).
+## What this release adds
 
-## What this release is
+1. **Adaptive group-weighted uncertainty.** A multiplicative acquisition rule that rescales the entropy score
+   of every candidate by its group's deficit in the queried cohort,
+   `S(x) = H(x) * exp(kappa * clip(D_g, -1, 1))` with `D_g = (n + 1) * pi_g - n_g` and `kappa = log 2`
+   (weights in `[0.5, 2]`). `kappa = 0` reduces it to uncertainty sampling. Candidate scope is selectable
+   (`shortlist` or `pool`) and the default update is the batch-prior convention.
+2. **Full-pool candidate-scope sensitivity.** Every rule re-run with the whole unlabeled pool as candidate
+   set — six runs, ten seeds, three rules. 52 of 54 paired contrasts are exactly zero; the two that are not
+   are the weighted rule's balanced accuracy under ABIDE-A/SVM (−0.0201, 95% CI −0.0495 to +0.0093) and
+   ABIDE-B/SVM (−0.0109, 95% CI −0.0343 to +0.0124), both covering zero. Sixteen of eighteen setting-and-rule
+   cells select the same 120 items under both scopes.
+3. **Analysis chain and numeric recomputation.** `scripts/analyze_matrix.py`, `analyze_pool_scope.py`,
+   `gen_r2_tables.py`, `fig_r2_trajectories.py`, `make_tables.py`, `numbers_check.py`,
+   `replay_and_timing.py`, `run_matrix.sh`, `run_pool_sensitivity.sh`, plus the shipped per-run CSVs.
+   `numbers_check.py` reproduces 65 quoted values; `tests/adaptive_checks.py` runs nine synthetic checks.
+4. **Acquisition-cost record.** `logs/replay_and_timing.log`, measured with the numerical libraries pinned to
+   one thread, thirty repeats; median and inter-quartile range per candidate-set size.
 
-- Acquisition rules (uncertainty, Pareto, weighted, constrained with entropy fallback), the
-  strong composition controls, and the adapted FAL-CUR arm.
-- The strict paired-comparison core and the table builders `scripts/36` and `scripts/37`.
-- The declared 514-comparison plan as `plan/comparisons_manifest.csv`.
-- A synthetic end-to-end example that runs with no restricted input
-  (`tools/run_smoke_synthetic.py`).
+## What this release does not contain
 
-## Assets
+- No participant-level data, no ABIDE feature matrices, no split or selection indices, no per-subject
+  predictions. The CSVs are seed-and-round level aggregates and summary metrics.
+- No trained model weights.
+- The archived first-round endpoint records used by the reuse check; that comparison is documented in the
+  manuscript and its output is shipped as `results/REUSE_CHECK.csv`.
 
-- `fair-al-cmpb-26-04362-cmpb-rev1-v1.0.1.zip` — this code tree (Apache-2.0).
-- `fair-al-results-evidence-cmpb-rev1-v1.0.1.zip` — 14 aggregate result CSVs plus schema,
-  provenance and licence documents (CC BY 4.0).
+## Reproducing the published numbers
 
-## Verification performed on these bytes
+    python scripts/analyze_matrix.py            # rebuilds endpoint and contrast tables from results/
+    python scripts/analyze_pool_scope.py        # rebuilds the candidate-scope sensitivity table
+    python scripts/gen_r2_tables.py             # LaTeX tables
+    MPLBACKEND=Agg python scripts/fig_r2_trajectories.py
+    python scripts/numbers_check.py             # 65/65 quoted values reproduce
+    PYTHONPATH=src python tests/adaptive_checks.py
 
-For this correction, the candidate commit was cloned and the actual archive was extracted
-into new directories. Smoke and data-free tests used the previously tested Python 3.12.13
-environment, with imports verified to resolve inside the extracted candidate. No new
-dependency installation is claimed for this correction. Earlier clean-environment
-installation and authorized-data/table-building checks are historical evidence, reported
-separately in ENVIRONMENTS.md and the authors' acceptance records.
+Re-running the training matrix itself needs legitimately obtained ABIDE-derived features; reproducing the
+analysis is not the same as re-running the experiments, and this release does not claim the latter.
 
-- `sha256sum -c SHA256SUMS` in the fresh clone: all entries verify, under both
-  `core.autocrlf=input` and `core.autocrlf=true` checkouts
-- `tools/run_smoke_synthetic.py` → `checks passed: 32/32`
-- `tests/run_tests.py` without restricted data → `passed=18 skipped=4 failed=0`
-- the archive extracted from this release reproduces the committed tree byte for byte
+## Licence
 
-The results-evidence asset is checked separately: file set, per-file digests and per-record
-content equality with the approved CSVs.
-
-## What it does not contain
-
-- No participant-level data: no feature tables, labels, split or selection indices, per-subject
-  predictions.
-- No complete per-run result tree. The released endpoint pairs and trajectories support
-  independent statistical recomputation, but do not directly provide the full input layout
-  required by `36`/`37`. `REPRODUCIBILITY.md` explains this distinction.
-- No DeepASD adapters (upstream licence unverified) and not the FAL-CUR authors' script
-  (`src/baalexp/fal_cur.py` is an adapted reimplementation).
-- No figure source for Figure 1.
-
-## Known limits
-
-- `scripts/33_make_framework_figure.py` produces an early alternative of the framework
-  schematic, not the figure in the manuscript.
-- The D4 sensitivity switch is exploratory, off by default, and outside the declared plan.
-- `scripts/26_make_revision_tables.py` is the legacy statistics path; use `36`/`37`.
-
-## Citing
-
-See `CITATION.cff`. Please cite the article; no DOI is asserted for this release because none
-has been minted. If a DOI is minted later it will be recorded in an updated release note rather
-than by moving this tag.
+Code, scripts, tests and documentation: Apache-2.0 (`LICENSE`, `NOTICE`). Summary CSVs and their
+documentation: CC BY 4.0. Neither licence extends to ABIDE or to any ABIDE-derived feature table.

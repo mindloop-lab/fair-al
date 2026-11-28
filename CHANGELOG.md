@@ -1,3 +1,24 @@
+## 2026-11-28 — second revision, adaptive baseline and full-pool sensitivity (candidate: cmpb-rev2-v1.0.2)
+
+Release candidate prepared for the second revision of CMPB-D-26-04362. Not published at the time of
+writing; the section describes the proposed contents so that the tag can be created from a reviewed commit.
+
+- Added `AdaptiveGroupWeightedStrategy`, a multiplicative group-weight rule
+  (`S(x) = H(x) * exp(kappa * clip(D_g, -1, 1))`, `D_g = (n + 1) * pi_g - n_g`, `kappa = log 2`) with
+  `candidate_scope` in `{shortlist, pool}` and batch-prior update by default. `kappa = 0` reproduces plain
+  uncertainty sampling, and synthetic tests assert that limit.
+- Added the full-pool candidate-scope sensitivity: six runs, ten seeds, three rules, all scoring the whole
+  unlabeled pool. 52 of 54 paired contrasts are exactly zero; the two that are not have intervals covering
+  zero. Per-run records are in `results_pool/`.
+- Added the analysis chain `analyze_matrix.py`, `analyze_pool_scope.py`, `gen_r2_tables.py`,
+  `fig_r2_trajectories.py`, `make_tables.py`, `numbers_check.py`, `replay_and_timing.py` and the two matrix
+  drivers; `numbers_check.py` reproduces 65 quoted values from the shipped CSVs.
+- Added `logs/replay_and_timing.log`, the record behind the acquisition-cost table, with the thread
+  configuration of the measurement.
+- No acquisition rule, endpoint definition, label array or statistical family from the first revision changed:
+  the six archived method-and-setting combinations re-executed to identical endpoints (24 of 24 cells,
+  maximum absolute difference zero).
+
 # Changelog
 
 All entries concern packaging and documentation unless stated. No reported number, seed,

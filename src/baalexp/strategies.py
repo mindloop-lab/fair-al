@@ -1,6 +1,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Protocol, Sequence
 
@@ -351,6 +352,99 @@ class FairALConstrainedStrategy:
         return _fill_to_batch(selected, fallback, min(batch_size, len(unlabeled_idx)))
 
 
+@dataclass
+class AdaptiveGroupWeightedStrategy:
+    """Adaptive group-weighted uncertainty baseline (Reviewer 1, revision 2).
+
+    Score for candidate ``x`` of group ``g``:
+
+        S(x) = H(x) * exp(kappa * clip(D_g, -1, 1)),   D_g = (n + 1) * pi_g - n_g,
+
+    where ``H`` is the predictive entropy in bits, ``n`` the number of cumulative queried
+    samples, ``n_g`` the queried count of group ``g`` and ``pi`` the target distribution used by
+    Q-Bias.  A group that is behind its target (``D_g > 0``) is up-weighted, a group that is
+    ahead is down-weighted, and with ``kappa = log 2`` the weight lies in ``[0.5, 2]``.
+
+    ``kappa = 0`` reduces the rule to plain uncertainty sampling up to tie handling, which is
+    asserted in the synthetic checks.
+
+    ``candidate_scope`` mirrors the information scope of the compared rules: ``"shortlist"``
+    scores only the ``k_candidates`` highest-entropy unlabeled samples (the scope FAIR-AL uses),
+    ``"pool"`` scores the whole unlabeled pool (the scope quota and stratified uncertainty use).
+
+    ``intra_batch`` selects the update convention: ``False`` scores the whole batch against the
+    pre-batch counts (batch-prior), ``True`` updates the counts after every pick (sequential).
+    """
+
+    name: str = "adaptive"
+    kappa: float = math.log(2.0)
+    seed: int = 0
+    intra_batch: bool = False
+    candidate_scope: str = "shortlist"
+    k_candidates: int = 200
+
+    def select(self, backend, X, y, sensitive, unlabeled_idx, queried_idx, batch_size, target_distribution):
+        prob = backend.predict_proba(X[unlabeled_idx])
+        ent = entropy_from_proba(prob)
+        need = min(batch_size, len(unlabeled_idx))
+        if self.candidate_scope == "pool":
+            order = np.arange(len(unlabeled_idx))
+        else:
+            order = np.argsort(-ent, kind="stable")[: min(self.k_candidates, len(unlabeled_idx))]
+        cand_idx = unlabeled_idx[order]
+        cand_ent = ent[order]
+
+        target = np.asarray(target_distribution, dtype=float)
+        counts = np.bincount(np.asarray(sensitive[queried_idx], dtype=int), minlength=len(target)) \
+            if len(queried_idx) else np.zeros(len(target), dtype=int)
+        n_total = float(len(queried_idx))
+
+        fallback = unlabeled_idx[np.argsort(-ent, kind="stable")]
+        group = np.asarray(sensitive[cand_idx], dtype=int)
+
+        def scores(n: float, ng: np.ndarray) -> np.ndarray:
+            deficit = (n + 1.0) * target[group] - ng[group]
+            return cand_ent * np.exp(self.kappa * np.clip(deficit, -1.0, 1.0))
+
+        if not self.intra_batch:
+            sc = scores(n_total, counts)
+            # Deterministic tie rule: higher score first, then lower sample index.
+            pick = np.lexsort((cand_idx, -sc))[:need]
+            selected = cand_idx[pick]
+            self.last_call_stats = {
+                "kappa": float(self.kappa),
+                "scope": self.candidate_scope,
+                "n_candidates": int(len(cand_idx)),
+                "deficit_group0": float((n_total + 1.0) * target[0] - counts[0]) if len(target) else 0.0,
+                "deficit_group1": float((n_total + 1.0) * target[1] - counts[1]) if len(target) > 1 else 0.0,
+                "weight_group0": float(np.exp(self.kappa * np.clip((n_total + 1.0) * target[0] - counts[0], -1.0, 1.0))),
+                "weight_group1": float(np.exp(self.kappa * np.clip((n_total + 1.0) * target[1] - counts[1], -1.0, 1.0))) if len(target) > 1 else 0.0,
+            }
+            return _fill_to_batch(np.asarray(selected, dtype=int), fallback, need)
+
+        available = list(range(len(cand_idx)))
+        selected = []
+        ng = counts.astype(float).copy()
+        n = n_total
+        for _ in range(min(need, len(cand_idx))):
+            if not available:
+                break
+            idx = np.asarray(available, dtype=int)
+            sc = scores(n, ng)[idx]
+            best = int(idx[int(np.lexsort((cand_idx[idx], -sc))[0])])
+            selected.append(int(cand_idx[best]))
+            available.remove(best)
+            ng[int(group[best])] += 1.0
+            n += 1.0
+        self.last_call_stats = {
+            "kappa": float(self.kappa),
+            "scope": self.candidate_scope,
+            "n_candidates": int(len(cand_idx)),
+            "sequential": True,
+        }
+        return _fill_to_batch(np.asarray(selected, dtype=int), fallback, need)
+
+
 # Backward-compatible class aliases.
 BAALStrategy = FairALParetoStrategy
 BAALRandomParetoStrategy = FairALRandomParetoStrategy
@@ -367,7 +461,11 @@ def make_strategy(
     epsilon: float,
     intra_batch: bool = False,
     cluster_drop_cols: Sequence[int] | None = None,
+    adaptive_kappa: float | None = None,
+    adaptive_scope: str = "shortlist",
 ) -> Strategy:
+    if adaptive_kappa is None:
+        adaptive_kappa = math.log(2.0)
     code = canonical_strategy_name(name)
     if code == "random":
         return RandomStrategy(seed=seed)
@@ -379,6 +477,14 @@ def make_strategy(
         return QuotaSamplingStrategy(seed=seed)
     if code == "stratified_uncertainty":
         return StratifiedUncertaintyStrategy(seed=seed)
+    if code == "adaptive":
+        return AdaptiveGroupWeightedStrategy(
+            kappa=adaptive_kappa,
+            seed=seed,
+            intra_batch=intra_batch,
+            candidate_scope=adaptive_scope,
+            k_candidates=k_candidates,
+        )
     if code == "heuristic":
         return MinorityHeuristicStrategy(seed=seed)
     if code == "coreset":

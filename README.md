@@ -18,6 +18,40 @@ builders. No participant-level data, no checkpoints, no per-run result records.
 `main` carries documentation and comment cleanup on top of that tag; the code path is identical.
 Cite the release, not a moving branch.
 
+## Second revision (release candidate, not yet published)
+
+The second revision adds one acquisition rule and one sensitivity analysis, and ships the records behind
+them. The tag, commit and asset hashes are fixed by the release receipt; nothing in this section should be
+cited before the release is published.
+
+- **Adaptive group-weighted uncertainty** (`src/baalexp/strategies.py`): entropy rescaled by each group's
+  deficit in the queried cohort, `S(x) = H(x) * exp(kappa * clip(D_g, -1, 1))` with
+  `D_g = (n + 1) * pi_g - n_g` and `kappa = log 2`, i.e. weights in `[0.5, 2]`. `kappa = 0` reduces the rule
+  to uncertainty sampling. Candidate scope is `shortlist` (top-200 entropy) or `pool` (all unlabeled), and the
+  default update uses the batch prior.
+- **Full-pool candidate-scope sensitivity** (`results_pool/`, `scripts/analyze_pool_scope.py`).
+- **Analysis and verification chain**: `scripts/analyze_matrix.py`, `gen_r2_tables.py`,
+  `fig_r2_trajectories.py`, `make_tables.py`, `numbers_check.py`, `replay_and_timing.py`, `run_matrix.sh`,
+  `run_pool_sensitivity.sh`, `tests/adaptive_checks.py`.
+- **Acquisition-cost record**: `logs/replay_and_timing.log`, single-threaded, thirty repeats per cell.
+
+Reproduce the analysis from the shipped records (no restricted data needed):
+
+    python scripts/analyze_matrix.py
+    python scripts/analyze_pool_scope.py
+    python scripts/gen_r2_tables.py
+    MPLBACKEND=Agg python scripts/fig_r2_trajectories.py
+    python scripts/numbers_check.py                 # 65/65 quoted values reproduce
+    PYTHONPATH=src python tests/adaptive_checks.py  # 9/9 synthetic checks
+
+Re-running the training matrix needs legitimately obtained ABIDE-derived features
+(`scripts/run_matrix.sh` and `scripts/run_pool_sensitivity.sh` take `R2_DATA`, `R2_SRC`, `R2_PY` and
+`R2_OUT`); reproducing the analysis is not re-running the experiments.
+
+`scripts/make_tables.py` compares this round against the archived first-round endpoint records, which are
+not distributed. Without them it prints `reuse check skipped` and the reuse table is not written; the
+comparison shipped as `results/REUSE_CHECK.csv` was produced with the archive present.
+
 ## Quick start (no restricted data)
 
     python -m venv .venv && . .venv/bin/activate
@@ -34,7 +68,8 @@ The four skips are the data-dependent tests; a skip is not a pass.
 |---|---|---|
 | Code, scripts, tests, plan, documentation | this repository | Apache-2.0 |
 | 14 aggregate result CSVs + schema/provenance | `fair-al-results-evidence-…-v1.0.1.zip` release asset | CC BY 4.0 |
-| Per-run result records | not distributed | — |
+| Second-revision per-run records: 20 CSVs in `results/`, 7 in `results_pool/`, one timing log | this repository | CC BY 4.0 |
+| Per-run result records of the first revision | not distributed | — |
 | ABIDE features, labels, split/selection indices, per-subject predictions | not distributed (ABIDE data-use terms) | — |
 | Figure 1 source | not distributed | — |
 

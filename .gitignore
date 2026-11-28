@@ -8,10 +8,16 @@ dist/
 venv/
 .env
 
-# Local experiment output (never committed; see REPRODUCIBILITY.md path C)
+# Local experiment output. The first revision did not ship per-run records, so these directories were
+# ignored outright. The second revision does ship them (the manuscript states that the analysis can be
+# recomputed from them), so the ignore now covers everything except the released record files; anything
+# else that lands in these directories, such as scratch runs or probe output, stays uncommitted.
 out/
-results/
-logs/
+results/*
+!results/*.csv
+!results/TABLES.md
+logs/*
+!logs/replay_and_timing.log
 
 # Editors and OS
 .DS_Store

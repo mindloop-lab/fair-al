@@ -1,6 +1,8 @@
 
 from __future__ import annotations
 
+import math
+
 import argparse
 import time
 from pathlib import Path
@@ -33,6 +35,10 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--budget", type=int, default=120)
     p.add_argument("--batch-size", type=int, default=10)
     p.add_argument("--k-candidates", type=int, default=200)
+    p.add_argument("--adaptive-kappa", type=float, default=math.log(2.0),
+                   help="Scale of the group-deficit weight in the Adaptive baseline; 0 reduces it to uncertainty.")
+    p.add_argument("--adaptive-scope", choices=["shortlist", "pool"], default="shortlist",
+                   help="Information scope of the Adaptive baseline: FAIR-AL shortlist or the full pool.")
     p.add_argument("--lambda-weight", type=float, default=0.5)
     p.add_argument("--epsilon", type=float, default=0.03)
     p.add_argument("--pop-perturb", type=float, default=0.0, help="Legacy binary perturbation added to group-0 target probability.")
@@ -196,6 +202,8 @@ def run_one_strategy(args: argparse.Namespace, data, seed: int, strategy_name: s
             list(data.sensitive_feature_cols)
             if getattr(args, "fal_cur_cluster_drop_sensitive", False) else None
         ),
+        adaptive_kappa=args.adaptive_kappa,
+        adaptive_scope=args.adaptive_scope,
     )
     # Delayed-control ablation: before the switch point the acquisition rule is plain
     # uncertainty sampling; afterwards it is the configured strategy.
@@ -205,6 +213,8 @@ def run_one_strategy(args: argparse.Namespace, data, seed: int, strategy_name: s
         k_candidates=args.k_candidates,
         lambda_weight=args.lambda_weight,
         epsilon=args.epsilon,
+        adaptive_kappa=args.adaptive_kappa,
+        adaptive_scope=args.adaptive_scope,
     )
     control_start_at = float(args.control_start_frac) * float(args.budget)
     rows: list[dict[str, Any]] = []

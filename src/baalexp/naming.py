@@ -24,7 +24,8 @@ INTERNAL_TO_PUBLIC_STRATEGY = {
     "baal_hard": "FAIR-AL-Constrained",
     "fairal_constrained": "FAIR-AL-Constrained",
     "baal_random_pareto": "FAIR-AL-RandomPareto",
-    "baal_random_pareto": "FAIR-AL-RandomPareto",
+    "adaptive": "Adaptive group-weighted uncertainty",
+    "adaptive_group_weighted": "Adaptive group-weighted uncertainty",
     # Our implementation of the published FAL-CUR algorithm; the "(reimpl.)" suffix marks
     # that it is not the authors' released script (see fal_cur.py and 02_FAL_CUR_FIDELITY_AUDIT.md).
     "fal_cur": "FAL-CUR (reimpl.)",
