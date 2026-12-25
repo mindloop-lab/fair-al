@@ -30,3 +30,7 @@ NOTICE   text eol=lf
 *.npz  -text
 *.npy  -text
 *.pkl  -text
+
+# The offline S9 copy must match every byte of the distributed ZIP.
+s9/** -text
+artifacts/*.zip -text -diff

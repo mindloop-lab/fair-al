@@ -1,0 +1,7 @@
+500 synthetic equality checks passed, including ties and missing groups
+stratified 200 original 25.717 ms, optimized 0.583 ms
+pareto_seq 200 original 37.839 ms, optimized 0.964 ms
+weighted_seq 200 original 26.240 ms, optimized 0.720 ms
+stratified 600 original 81.342 ms, optimized 0.603 ms
+pareto_seq 600 original 114.790 ms, optimized 1.207 ms
+weighted_seq 600 original 79.944 ms, optimized 0.863 ms

@@ -1,0 +1,4 @@
+test_drop_sensitive_keeps_split_and_attribute PASS
+test_delayed_control_wiring PASS
+    intra-batch vs historical: max|d qp0| = 0.3500
+test_intra_batch_runs_and_differs PASS

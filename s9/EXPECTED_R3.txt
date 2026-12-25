@@ -1,0 +1,84 @@
+Verified 157 listed files, including all 141 historical contents.
+S = stratified uncertainty, W = Weighted, D = Adaptive, P = Pareto.
+
+[verify_default]
+A/LR Weighted at 120 queries, label 1, 10 seed means (precision, sensitivity, specificity, BA): 0.7118 0.7681 0.6370 0.7026
+R2 S19: 132 contrasts, 33 Holm families, 46 constant differences excluded from testing.
+Default BA: 20 testable of 24, minimum adjusted p=0.3609. All 12 nominal 95% intervals vs stratified include zero.
+S20 A/SVM at a 50% target, mean terminal Q-Bias W/D: 0.0242 0.0175
+R2 default means: setting, process Q-Bias S/W/D/P, terminal Q-Bias S/W/D/P, BA S/W/D/P
+ABIDE_A/lr 0.0060 0.0834 0.0834 0.0326 0.0008 0.0008 0.0008 0.0182 0.7156 0.7026 0.7026 0.6881
+ABIDE_A/mlp 0.0060 0.0834 0.0834 0.0365 0.0008 0.0008 0.0008 0.0222 0.5600 0.5692 0.5692 0.5451
+ABIDE_A/svm 0.0060 0.0834 0.0834 0.0455 0.0008 0.0008 0.0008 0.0158 0.5974 0.6069 0.6102 0.6270
+ABIDE_B/lr 0.0063 0.0912 0.0912 0.0368 0.0032 0.0115 0.0115 0.0281 0.8554 0.8512 0.8512 0.8500
+ABIDE_B/mlp 0.0063 0.0912 0.0912 0.0350 0.0032 0.0115 0.0115 0.0208 0.7648 0.7448 0.7448 0.7613
+ABIDE_B/svm 0.0063 0.0912 0.0912 0.0499 0.0032 0.0115 0.0115 0.0156 0.8443 0.8463 0.8424 0.8484
+
+[verify_s4]
+S4 grid: 27600 budget/target checks, 1484 two-way ties (unreduced fractions).
+S4 Weighted top-200 prior: 60/720 endpoints at the bound.
+S4 Weighted full prior: 60/720 endpoints at the bound.
+S4 Weighted top-200 sequential: 720/720 endpoints at the bound.
+S4 Weighted full sequential: 720/720 endpoints at the bound.
+S4 full sequential hits S/W/D/P: 720 720 717 659
+Each 720 represents 60 runs with 12 repeated stops. Attainment by W is empirical.
+
+[verify_table_s25]
+S25(a) Weighted: scope, update, I(A), I(B), count matches with stratified
+top-200 prior 0.083432 0.091232 60/720
+full prior 0.083432 0.091232 60/720
+top-200 sequential 0.006008 0.006261 720/720
+full sequential 0.006008 0.006261 720/720
+S25(b) full sequential: setting, I(S=W), I(D), I(P), BA(S), BA(W), BA(D), BA(P)
+ABIDE_A/lr 0.006008 0.006008 0.007258 0.7156 0.7156 0.7156 0.7249
+ABIDE_A/svm 0.006008 0.006008 0.006008 0.5974 0.6229 0.6094 0.6213
+ABIDE_A/mlp 0.006008 0.006008 0.006008 0.5600 0.5600 0.5600 0.5600
+ABIDE_B/lr 0.006261 0.006267 0.008927 0.8554 0.8554 0.8571 0.8696
+ABIDE_B/svm 0.006261 0.006261 0.006284 0.8443 0.8403 0.8307 0.8384
+ABIDE_B/mlp 0.006261 0.006261 0.006282 0.7648 0.7648 0.7648 0.7666
+baal_weighted: all 720 default batches drew ten from the lower-TV group. Group 0 in batches 2 and 8 only.
+adaptive: all 720 default batches drew ten from the lower-TV group. Group 0 in batches 2 and 8 only.
+A W vs adaptive: counts, sets, order 720 489 483
+Z W vs stratified_uncertainty: counts, sets, order 720 484 481
+A/LR default target 101/609: queries, rule, group-0 count, Q-Bias, bound, excess
+20 S 3 0.015846 0.015846 0.000000
+20 W 10 0.334154 0.015846 0.318309
+120 S 20 0.000821 0.000821 0.000000
+120 W 20 0.000821 0.000821 0.000000
+
+[verify_s5]
+S5: 476/476 tie-free states met both bounds, 58 single replacements, 418 unchanged sets.
+S5: 123 changes in 244 tied states outside the assumptions of S5. 163 fronts had more than two cases. At most two distinct front vectors.
+
+[verify_table_s26]
+S26: setting, changed vs entropy, lower, equal, higher, changed vs no distance
+ABIDE_A/lr 11 11 109 0 0
+ABIDE_A/svm 73 45 54 21 3
+ABIDE_A/mlp 12 12 108 0 0
+ABIDE_B/lr 21 21 99 0 0
+ABIDE_B/svm 53 36 70 14 3
+ABIDE_B/mlp 11 11 109 0 0
+Total 181 136 549 35 6
+Entropy completion: 5119/7200 positions in 650 batches.
+Distance removed: 6/63 overfull fronts, 0/657 others. Order only: 273. Identical orders: 441.
+Pareto vs entropy, changed sets (lower/equal/higher Q-Bias):
+  One case below the tenth entropy: 80/0/0. None below: 56/10/35 (101 tied SVM states, mean entropies agree within 1e-12).
+One/two front vectors: 434/286. Order differed in 279 of 286 two-vector states.
+Overfull, one vector: 0/57 sets changed. Two vectors: 6/6, all tied SVM.
+Separate refits, no_knee: 31/60 final sets matched.
+Separate refits, canonical: 54/60 final sets matched.
+
+[verify_numerical_ties]
+S9.3: 12 possible exact ties at picks 5,15,...,115. Checked 720 events across three arms.
+Rescaled target: absolute gap about 4e-13, normalized gap about 0.286.
+Common priority S/W, pool: 720/720 ordered matches, all endpoint counts matched.
+Common priority S/W, balanced: 240/240 ordered matches, all endpoint counts matched.
+Common priority S/W, explicit: 16/240 ordered matches, all endpoint counts matched.
+Restoring exact ties in the diagnostic only: 240/240 ordered matches (A/LR and A/SVM).
+
+[verify_refits]
+S9.3 archive/refit check: 9880 paired evaluations, 760 endpoints.
+At 1e-10: BA and absolute EOD each differed in 7 rows at query 90. AUC differed in 20 rows (2 endpoints, largest absolute gap 0.000131337).
+132 planned and 24 full-pool BA contrasts agreed with the stored refit summaries at 1e-9.
+
+PASS: aggregate evidence only. No participant records, network access or model fitting.

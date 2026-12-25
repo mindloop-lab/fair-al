@@ -1,0 +1,7 @@
+file,any_entropy_tie,over2,over10,two,filled,shortfall,vs_entropy_replaced_batches,strictly_below_cutoff_batches,vs_no_knee_replaced_batches,vs_no_knee_order_changed
+A_ABIDE_A_lr_pool,0,0,0,54,120,1026,11,11,0,53
+A_ABIDE_A_mlp_pool,2,0,0,50,120,1030,12,12,0,50
+A_ABIDE_A_svm_pool,106,81,38,19,80,511,73,11,3,19
+A_ABIDE_B_lr_pool,10,0,0,75,120,1005,21,21,0,70
+A_ABIDE_B_mlp_pool,13,0,0,58,120,1022,11,11,0,57
+A_ABIDE_B_svm_pool,113,82,25,30,90,525,53,14,3,30

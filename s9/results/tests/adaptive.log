@@ -1,0 +1,11 @@
+PASS  equal target, empty history: equal weights for both groups
+PASS  group 0 ahead of target is down-weighted
+PASS  picks inside a group follow entropy order
+PASS  kappa=0 matches uncertainty sampling
+PASS  single-group candidates: 4 unique picks
+PASS  ties: identical picks on repetition and no duplicates
+PASS  batch-prior and sequential differ on a deficit flip
+PASS  no re-selection across rounds
+PASS  weight range stays inside [0.5, 2]
+
+all synthetic checks passed

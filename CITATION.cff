@@ -1,15 +1,16 @@
 cff-version: 1.2.0
 message: "Please cite this archived software release and the associated manuscript where appropriate."
 type: software
-title: "FAIR-AL: reference implementation for auditing demographic query drift in feature-based ASD screening"
+title: "FAIR-AL: auditing demographic query drift in feature-based ASD screening"
 abstract: >-
-  Acquisition rules, strict paired-comparison statistics and table builders for the
-  second revision of manuscript CMPB-D-26-04362. The code audits and controls demographic
-  query drift in active learning over feature-based autism screening data; it contains no
-  participant-level data. Python package version 0.8.0; release tag cmpb-rev2-v1.0.2.
-version: "cmpb-rev2-v1.0.2"
+  Software and aggregate records for the third revision of CMPB-D-26-04362.
+  Includes the earlier reference implementation, post hoc checks of allocation
+  at planned stops, fixed-state comparisons and the S9 verification archive.
+  The offline checks use the Python standard library. The distribution excludes
+  individual features, predictions, participant identifiers and selection indices.
+version: "cmpb-rev3-v1.0.3"
 repository-code: "https://github.com/mindloop-lab/fair-al"
-url: "https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev2-v1.0.2"
+url: "https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev3-v1.0.3"
 license: Apache-2.0
 keywords:
   - active learning

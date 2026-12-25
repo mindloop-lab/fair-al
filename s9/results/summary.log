@@ -1,0 +1,39 @@
+r2 paired 132 matched
+pool paired 24 matched
+S24 54 matched
+            metric  defined  mismatch  max_abs  endpoint_changes  endpoint_max
+ balanced_accuracy     9880         7 0.005319                 0      0.000000
+               auc     9880        20 0.000131                 2      0.000131
+            q_bias     9880         0 0.000000                 0      0.000000
+    query_p_group0     9120         0 0.000000                 0      0.000000
+           eod_abs     9880         7 0.013158                 0      0.000000
+group0_sensitivity     9880         0 0.000000                 0      0.000000
+group1_sensitivity     9880         7 0.013158                 0      0.000000
+group0_specificity     9880         0 0.000000                 0      0.000000
+group1_specificity     9880         0 0.000000                 0      0.000000
+                 file           s protocol               strategy       BA       SD      AUC      EOD        Q        I  floor_hits
+ Z_ABIDE_A_lr_fullseq  ABIDE_A/lr        Z               adaptive 0.715590 0.037393 0.790176 0.131287 0.000821 0.006008         120
+ Z_ABIDE_A_lr_fullseq  ABIDE_A/lr        Z                   baal 0.724869 0.038868 0.796178 0.115351 0.006162 0.007258         103
+ Z_ABIDE_A_lr_fullseq  ABIDE_A/lr        Z          baal_weighted 0.715590 0.037393 0.790176 0.131287 0.000821 0.006008         120
+ Z_ABIDE_A_lr_fullseq  ABIDE_A/lr        Z stratified_uncertainty 0.715590 0.037393 0.790176 0.131287 0.000821 0.006008         120
+Z_ABIDE_A_mlp_fullseq ABIDE_A/mlp        Z               adaptive 0.560001 0.045371 0.581744 0.110673 0.000821 0.006008         120
+Z_ABIDE_A_mlp_fullseq ABIDE_A/mlp        Z                   baal 0.560001 0.045371 0.581744 0.110673 0.000821 0.006008         120
+Z_ABIDE_A_mlp_fullseq ABIDE_A/mlp        Z          baal_weighted 0.560001 0.045371 0.581744 0.110673 0.000821 0.006008         120
+Z_ABIDE_A_mlp_fullseq ABIDE_A/mlp        Z stratified_uncertainty 0.560001 0.045371 0.581744 0.110673 0.000821 0.006008         120
+Z_ABIDE_A_svm_fullseq ABIDE_A/svm        Z               adaptive 0.609404 0.030913 0.677312 0.134503 0.000821 0.006008         120
+Z_ABIDE_A_svm_fullseq ABIDE_A/svm        Z                   baal 0.621323 0.029867 0.682361 0.132164 0.000821 0.006008         120
+Z_ABIDE_A_svm_fullseq ABIDE_A/svm        Z          baal_weighted 0.622925 0.030557 0.684811 0.132018 0.000821 0.006008         120
+Z_ABIDE_A_svm_fullseq ABIDE_A/svm        Z stratified_uncertainty 0.597426 0.049225 0.685651 0.111842 0.000821 0.006008         120
+ Z_ABIDE_B_lr_fullseq  ABIDE_B/lr        Z               adaptive 0.857132 0.022657 0.928695 0.077435 0.003213 0.006267         117
+ Z_ABIDE_B_lr_fullseq  ABIDE_B/lr        Z                   baal 0.869564 0.023525 0.937466 0.074834 0.013072 0.008927          88
+ Z_ABIDE_B_lr_fullseq  ABIDE_B/lr        Z          baal_weighted 0.855447 0.023094 0.928852 0.073684 0.003213 0.006261         120
+ Z_ABIDE_B_lr_fullseq  ABIDE_B/lr        Z stratified_uncertainty 0.855447 0.023094 0.928852 0.073684 0.003213 0.006261         120
+Z_ABIDE_B_mlp_fullseq ABIDE_B/mlp        Z               adaptive 0.764769 0.047576 0.858064 0.117181 0.003213 0.006261         120
+Z_ABIDE_B_mlp_fullseq ABIDE_B/mlp        Z                   baal 0.766622 0.066367 0.849989 0.105989 0.003404 0.006282         113
+Z_ABIDE_B_mlp_fullseq ABIDE_B/mlp        Z          baal_weighted 0.764769 0.047576 0.858064 0.117181 0.003213 0.006261         120
+Z_ABIDE_B_mlp_fullseq ABIDE_B/mlp        Z stratified_uncertainty 0.764769 0.047576 0.858064 0.117181 0.003213 0.006261         120
+Z_ABIDE_B_svm_fullseq ABIDE_B/svm        Z               adaptive 0.830683 0.077895 0.931413 0.088143 0.003213 0.006261         120
+Z_ABIDE_B_svm_fullseq ABIDE_B/svm        Z                   baal 0.838376 0.024126 0.921479 0.124743 0.003594 0.006284         115
+Z_ABIDE_B_svm_fullseq ABIDE_B/svm        Z          baal_weighted 0.840263 0.026023 0.919306 0.120145 0.003213 0.006261         120
+Z_ABIDE_B_svm_fullseq ABIDE_B/svm        Z stratified_uncertainty 0.844283 0.020973 0.924141 0.100423 0.003213 0.006261         120
+Original vs optimized validation passed.

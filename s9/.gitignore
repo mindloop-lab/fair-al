@@ -1,0 +1,7 @@
+data/
+runs/
+.venv/
+__pycache__/
+*.pyc
+*.history.json
+results/*/parts/

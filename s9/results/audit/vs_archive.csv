@@ -1,0 +1,10 @@
+metric,defined,mismatch,max_abs,endpoint_changes,endpoint_max
+balanced_accuracy,9880,7,0.005319148936170137,0,0
+auc,9880,20,0.0001313370107696166,2,0.0001313370107696166
+q_bias,9880,0,0,0,0
+query_p_group0,9120,0,0,0,0
+eod_abs,9880,7,0.01315789473684192,0,0
+group0_sensitivity,9880,0,0,0,0
+group1_sensitivity,9880,7,0.01315789473684192,0,0
+group0_specificity,9880,0,0,0,0
+group1_specificity,9880,0,0,0,0

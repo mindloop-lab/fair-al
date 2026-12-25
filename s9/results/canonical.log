@@ -1,0 +1,8 @@
+                    equal_sets  equal_final  delta_balanced_accuracy  delta_pqb
+file                                                                           
+A_ABIDE_A_lr_pool          120           10                 0.000000   0.000000
+A_ABIDE_A_mlp_pool         120           10                 0.000000   0.000000
+A_ABIDE_A_svm_pool         116            9                 0.000768   0.000372
+A_ABIDE_B_lr_pool          120           10                 0.000000   0.000000
+A_ABIDE_B_mlp_pool         120           10                 0.000000   0.000000
+A_ABIDE_B_svm_pool          79            5                -0.004762   0.003810

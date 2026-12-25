@@ -1,4 +1,14 @@
-# Reproducibility documentation for the first revision
+# Verification paths
+
+For the third revision, see [the S9 protocol](s9/REPRODUCIBILITY.md) and
+[the manuscript map](s9/MANUSCRIPT_MAP.md). From the repository root, run
+`python verify_release.py` followed by `python s9/verify_r3.py --compare`
+with Python 3.10 or later. Neither command needs downloaded data or model fitting.
+
+The [root guide](README.md) covers earlier results and distinguishes the archived
+data checks from optional refits that require authorized inputs.
+
+## First-revision documentation
 
 For second-revision analysis, use the commands and scope described in README.md.
 

@@ -1,0 +1,26 @@
+arm
+W         20
+exactW    20
+dtype: int64
+        same_order  same_sets
+arm                          
+W               16        140
+exactW         240        240 arm     first_difference
+W       5                   17
+        15                   3
+exactW  0                   20
+Name: count, dtype: int64
+arm
+S         240
+W         240
+exactW    240
+dtype: int64
+count    720.000000
+mean       0.285768
+std        0.000009
+min        0.285749
+25%        0.285764
+50%        0.285764
+75%        0.285778
+max        0.285778
+Name: scaled_gap, dtype: float64

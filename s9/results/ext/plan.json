@@ -1,0 +1,178 @@
+{
+  "matrix": [
+    {
+      "name": "Z_ABIDE_A_lr_fullseq",
+      "ds": "ABIDE_A",
+      "clf": "lr",
+      "methods": [
+        "stratified_uncertainty",
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "pool",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "T_ABIDE_A_svm_seq",
+      "ds": "ABIDE_A",
+      "clf": "svm",
+      "methods": [
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "shortlist",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "Z_ABIDE_A_svm_fullseq",
+      "ds": "ABIDE_A",
+      "clf": "svm",
+      "methods": [
+        "stratified_uncertainty",
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "pool",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "T_ABIDE_A_mlp_seq",
+      "ds": "ABIDE_A",
+      "clf": "mlp",
+      "methods": [
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "shortlist",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "Z_ABIDE_A_mlp_fullseq",
+      "ds": "ABIDE_A",
+      "clf": "mlp",
+      "methods": [
+        "stratified_uncertainty",
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "pool",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "T_ABIDE_B_lr_seq",
+      "ds": "ABIDE_B",
+      "clf": "lr",
+      "methods": [
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "shortlist",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "Z_ABIDE_B_lr_fullseq",
+      "ds": "ABIDE_B",
+      "clf": "lr",
+      "methods": [
+        "stratified_uncertainty",
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "pool",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "T_ABIDE_B_svm_seq",
+      "ds": "ABIDE_B",
+      "clf": "svm",
+      "methods": [
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "shortlist",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "Z_ABIDE_B_svm_fullseq",
+      "ds": "ABIDE_B",
+      "clf": "svm",
+      "methods": [
+        "stratified_uncertainty",
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "pool",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "T_ABIDE_B_mlp_seq",
+      "ds": "ABIDE_B",
+      "clf": "mlp",
+      "methods": [
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "shortlist",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    },
+    {
+      "name": "Z_ABIDE_B_mlp_fullseq",
+      "ds": "ABIDE_B",
+      "clf": "mlp",
+      "methods": [
+        "stratified_uncertainty",
+        "baal",
+        "baal_weighted",
+        "adaptive"
+      ],
+      "scope": "pool",
+      "seq": true,
+      "target": "pool",
+      "kappa": 0.6931471805599453
+    }
+  ],
+  "fast": false,
+  "env": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "pid": 5
+  },
+  "workers": 6,
+  "mode": "extension",
+  "runner": "4189c339c53a9dc6288621a170b534e1b9ce242f0282995e0d3788116de677d6",
+  "optimizer": null
+}

@@ -1,0 +1,7 @@
+file,n_tie_steps,n_tie_batches,equal_order_S,equal_sets_S,equal_order_W,equal_sets_W
+Z_ABIDE_A_lr_fullseq,1,1,120,120,120,120
+Z_ABIDE_A_mlp_fullseq,0,0,120,120,120,120
+Z_ABIDE_A_svm_fullseq,971,109,0,0,120,120
+Z_ABIDE_B_lr_fullseq,0,0,120,120,120,120
+Z_ABIDE_B_mlp_fullseq,1,1,120,120,120,120
+Z_ABIDE_B_svm_fullseq,806,110,1,4,120,120

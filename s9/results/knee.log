@@ -1,0 +1,14 @@
+A_ABIDE_A_lr_pool finished
+A_ABIDE_A_svm_pool finished
+A_ABIDE_A_mlp_pool finished
+A_ABIDE_B_lr_pool finished
+A_ABIDE_B_svm_pool finished
+A_ABIDE_B_mlp_pool finished
+                    seed     n  front  objective_pairs  shortfall  any_entropy_tie  vs_entropy_replaced  strictly_below_cutoff  vs_no_knee_replaced  vs_no_knee_order_changed
+file                                                                                                                                                                         
+A_ABIDE_A_lr_pool    540  7800    174              174       1026                0                   11                     11                    0                        53
+A_ABIDE_A_mlp_pool   540  7800    170              170       1030                2                   12                     12                    0                        50
+A_ABIDE_A_svm_pool   540  7800   1288              139        511              106                  294                     11                    3                        19
+A_ABIDE_B_lr_pool    540  7800    195              195       1005               10                   21                     21                    0                        70
+A_ABIDE_B_mlp_pool   540  7800    178              178       1022               13                   11                     11                    0                        57
+A_ABIDE_B_svm_pool   540  7800   1137              150        525              113                  190                     14                    3                        30

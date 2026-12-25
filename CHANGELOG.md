@@ -1,3 +1,9 @@
+# cmpb-rev3-v1.0.3
+
+- Add a self-contained archive and browsable source under `s9/` for the stopping example, fixed-state replays, sequential updates, tie checks and coded-label example.
+- Supply the identical archive under `artifacts/` and as a GitHub release asset.
+- Preserve all R2 implementation files and numerical records. Separate the offline verification path from the optional processed-feature refits.
+
 # cmpb-rev2-v1.0.2
 
 Align the public R2 code and analysis records with submission package v4.2.2.

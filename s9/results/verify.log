@@ -1,0 +1,6 @@
+55 reference files passed
+Verified 14950 rounds, 1150 endpoints, 9880 historical rows, 780 ablation rounds.
+Tie harmonization, ordered agreement vs Weighted: 720 / 720
+Same-state membership changes without knee distance: 6 / 720
+All aggregate checks passed. Without feature data, selection identities and AUC cannot be regenerated from predictions.
+Paired canonical-order trajectories verified: 60

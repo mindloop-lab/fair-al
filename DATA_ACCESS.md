@@ -1,8 +1,8 @@
 # Data access, provenance and input contract
 
 This distribution contains no participant-level feature tables, diagnosis labels,
-participant identifiers, split/selection indices or predictions. The separate evidence
-asset contains original aggregate analysis outputs, not participant records.
+participant identifiers, split/selection indices or predictions. The result files and the S9 archive
+contain run-level and group-level summaries.
 
 ## Source access and licensing
 
@@ -16,7 +16,7 @@ below do not establish which official release or sites supplied a participant.
 The authors do not redistribute the processed participant-level files in this project.
 This is a distribution decision, not a claim that ABIDE universally prohibits all
 redistribution. Apache-2.0 covers this software. CC BY 4.0 covers the authors' original
-aggregate analysis outputs in the evidence asset. Neither relicenses source ABIDE data
+aggregate analysis outputs in this release. Neither relicenses source ABIDE data
 or conveys rights to third-party processed feature files.
 
 ## Supported processed artifacts

@@ -1,12 +1,63 @@
-# FAIR-AL second-revision code and reproducibility materials
+# FAIR-AL · Third revision
 
-This package accompanies the second revision of CMPB-D-26-04362. It includes the adaptive group-weighted
-uncertainty baseline, the second-revision run records, and scripts for regenerating
-the reported analyses. The DOI https://doi.org/10.5281/zenodo.24189798 identifies
-the first-revision archive. The adaptive baseline and the second-revision analyses
-are supplied in this package.
+This release supports the study of demographic query drift in feature-based ASD
+screening (CMPB-D-26-04362). It contains the R2 reference implementation and
+aggregate results through Section S8, plus the post hoc checks in Section S9
+and the coded-label example in Section S10.1. No participant-level inputs are
+included.
 
-## Reproduce tables and figures from the supplied result files
+## Verify the reported summaries
+
+**Standalone download.** Choose [FAIRAL_R3_S9_Code_v2_4_3.zip](https://github.com/mindloop-lab/fair-al/releases/download/cmpb-rev3-v1.0.3/FAIRAL_R3_S9_Code_v2_4_3.zip)
+from [the tagged release](https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev3-v1.0.3). Extract the ZIP and run this in the
+directory containing `README.md` with Python 3.10 or later.
+
+```sh
+python verify_r3.py --compare
+```
+
+The last line should be `Expected output matched.` The other output is in
+[EXPECTED_R3.txt](s9/EXPECTED_R3.txt). The checker uses the standard library
+only and does not fit models, install packages or need a network connection.
+
+**Repository or Zenodo source snapshot.** Open the extracted top-level
+directory. The same ZIP is in [artifacts/](artifacts/FAIRAL_R3_S9_Code_v2_4_3.zip).
+The [s9/](s9/) directory is an exact expansion of the ZIP. Run both commands
+from the root of a fresh copy before running any of the optional R2 analyses.
+
+```sh
+python verify_release.py
+python s9/verify_r3.py --compare
+```
+
+The first command checks the repository manifest and all 158 files in both
+S9 copies. To compare a separate download, add `--s9-zip PATH_TO_ZIP` to
+the first command. The SHA-256 of the standalone S9 ZIP is
+
+```text
+06ccbdccdba4966df90bcf9b2b77d3fb982161ae6fac453d0359dab3f873a06d
+```
+
+This digest identifies the inner S9 ZIP. GitHub and Zenodo can wrap the full
+source tree in different outer archives. The version of the **repository**
+is `cmpb-rev3-v1.0.3`. The S9 archive retains its own version 2.4.3 and
+the reference Python package retains its earlier package version.
+
+### Interpreting the checks
+
+- [The stopping example](s9/STOPPING_EXAMPLE.csv) compares allocation at 20 and 120 queries.
+- [The manuscript map](s9/MANUSCRIPT_MAP.md) links Tables S25 and S26, Propositions S4 and S5, and tie diagnostics to aggregate records.
+- [The protocol](s9/REPRODUCIBILITY.md) distinguishes member and order comparisons from count comparisons. A fixed-state replacement bound does not extend to refitted trajectories.
+- Aggregate records cannot recover participant identities or regenerate predictions. The coded class label does not establish clinical meaning. Model refitting needs separately authorized inputs.
+
+## R2 reference analyses
+
+The following instructions cover the R2 portion of the repository. The original
+[R2 release](https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev2-v1.0.2) is archived at
+[10.5281/zenodo.24628009](https://doi.org/10.5281/zenodo.24628009).
+Use a separate working copy for optional analyses that regenerate files.
+
+### Reproduce tables and figures from the supplied result files
 
 Use Python 3.12 with NumPy, pandas, SciPy, scikit-learn and matplotlib. The historical
 training-environment evidence and its limits are documented in Supplementary Section S8.8. Run the following
@@ -62,18 +113,13 @@ Use authorized copies. See the manuscript data availability statement and
 Supplementary Section S6 for provenance.
 
 
-## Release and citation
+## Citation and scope
 
-Release tag: cmpb-rev2-v1.0.2. Cite the fixed GitHub release: <https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev2-v1.0.2>.
-The Zenodo DOI <https://doi.org/10.5281/zenodo.24189798> identifies the historical first-revision archive.
+Cite the [version-specific R3 release](https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev3-v1.0.3) using [CITATION.cff](CITATION.cff).
+For the first revision, see [10.5281/zenodo.24189798](https://doi.org/10.5281/zenodo.24189798).
 
-Code, scripts and documentation are distributed under Apache-2.0. See LICENSE and NOTICE.
-The supplied summary result records are documented as CC BY 4.0. These terms do not cover ABIDE
-or the ABIDE-derived feature matrices. See DATA_ACCESS.md and EXCLUDED.md for access and scope.
-
-The DeepASD adapter files listed in EXCLUDED.md are outside this distribution.
-The supplied shell drivers use the sklearn backend. Legacy R1 scripts and documentation are
-retained for reference; use the commands above for the second-revision results.
-
-The root SHA256SUMS verifies the exported files. To check the archive itself, use the SHA-256
-published alongside the ZIP. Run the analysis in a writable copy because it regenerates results.
+Software and documentation are licensed under Apache-2.0. The authors' original
+aggregate result records are available under CC BY 4.0. These terms do not cover
+ABIDE data or third-party processed features. See [LICENSE](LICENSE), [NOTICE](NOTICE),
+[data access](DATA_ACCESS.md), [exclusions](EXCLUDED.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+The optional DeepASD adapters are excluded.

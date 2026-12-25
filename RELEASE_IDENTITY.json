@@ -1,11 +1,17 @@
 {
   "repository": "https://github.com/mindloop-lab/fair-al",
-  "release_tag": "cmpb-rev2-v1.0.2",
-  "release_page": "https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev2-v1.0.2",
-  "scope": "FAIR-AL, CMPB-D-26-04362, second revision",
-  "reference_reproducibility_zip_sha256": "930ea59b291f2bcf6e2b4fe9ec8bf7fe7a793a137a09097fc180c91394a3cb79",
-  "historical_first_revision_doi": "10.5281/zenodo.24189798",
-  "release_doi": null,
+  "release_tag": "cmpb-rev3-v1.0.3",
+  "release_page": "https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev3-v1.0.3",
+  "scope": "FAIR-AL, CMPB-D-26-04362, third revision",
+  "previous_release_tag": "cmpb-rev2-v1.0.2",
+  "previous_commit": "4eff4c15c169758e4df2fbacd063059463b43882",
+  "previous_release_doi": "10.5281/zenodo.24628009",
+  "s9_path": "artifacts/FAIRAL_R3_S9_Code_v2_4_3.zip",
+  "s9_sha256": "06ccbdccdba4966df90bcf9b2b77d3fb982161ae6fac453d0359dab3f873a06d",
+  "s9_size_bytes": 2092505,
+  "s9_files": 158,
+  "s9_format_version": "2.4.3",
+  "s9_expanded_path": "s9/",
   "code_license": "Apache-2.0",
-  "result_records_license_as_documented_by_maintainer": "CC-BY-4.0"
+  "original_aggregate_results_license": "CC-BY-4.0"
 }

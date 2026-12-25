@@ -1,0 +1,15 @@
+               n  changed  lower  equal  higher  mean_diff  dominated
+setting                                                              
+ABIDE_A/lr   120       11     11    109       0  -0.001411          0
+ABIDE_A/mlp  120       12     12    108       0  -0.001855          0
+ABIDE_A/svm  120       73     45     54      21   0.002143         31
+ABIDE_B/lr   120       21     21     99       0  -0.003205          0
+ABIDE_B/mlp  120       11     11    109       0  -0.001224          0
+ABIDE_B/svm  120       53     36     70      14   0.003112         16
+Default W and D single-group batches 1440
+          same_count  same_set  same_order
+target                                    
+balanced         240       240         240
+explicit         240       140          16
+pool             720       720         720
+Checks passed

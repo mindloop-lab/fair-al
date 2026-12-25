@@ -1,0 +1,14 @@
+A_ABIDE_A_lr_pool finished
+A_ABIDE_A_svm_pool finished
+A_ABIDE_A_mlp_pool finished
+A_ABIDE_B_lr_pool finished
+A_ABIDE_B_svm_pool finished
+A_ABIDE_B_mlp_pool finished
+                    seed  equal_batch_set  equal_batch_order  equal_final  delta_balanced_accuracy  delta_auc  delta_q_bias  delta_eod_abs  delta_pqb
+file                                                                                                                                                 
+A_ABIDE_A_lr_pool     45              120                 67           10                 0.000000   0.000000      0.000000       0.000000   0.000000
+A_ABIDE_A_mlp_pool    45               89                 61            4                 0.227147   0.222879     -0.020074       0.289474  -0.013354
+A_ABIDE_A_svm_pool    45               75                 59            2                -0.123916  -0.420081     -0.015025       0.209064   0.000175
+A_ABIDE_B_lr_pool     45              120                 50           10                 0.000000   0.000000      0.000000       0.000000   0.000000
+A_ABIDE_B_mlp_pool    45               91                 55            3                -0.095800  -0.195755      0.035241       0.067756  -0.003686
+A_ABIDE_B_svm_pool    45               53                 45            2                 0.018419   0.044137      0.054518      -0.225045   0.037174
