@@ -1,5 +1,19 @@
 # FAIR-AL
 
+## Third revision (R3)
+
+For the third revision, use the [R3 release](https://github.com/mindloop-lab/fair-al/releases/tag/cmpb-rev3-v1.0.3) or the
+[archived software and aggregate records on Zenodo](https://doi.org/10.5281/zenodo.25619691).
+
+- **Verify Section S9.** Download [FAIRAL_R3_S9_Code_v2_4_3.zip](https://github.com/mindloop-lab/fair-al/releases/download/cmpb-rev3-v1.0.3/FAIRAL_R3_S9_Code_v2_4_3.zip), extract it, and run `python verify_r3.py --compare` in the directory containing `verify_r3.py` (Python 3.10 or later).
+- **Check the archive and cite the software.** See the [R3 verification instructions](https://github.com/mindloop-lab/fair-al/blob/cmpb-rev3-v1.0.3/README.md) and [R3 citation metadata](https://github.com/mindloop-lab/fair-al/blob/cmpb-rev3-v1.0.3/CITATION.cff).
+
+The manuscript describes AI assistance in Section 4.7, the caption of Figure 1 and the declaration on generative AI.
+
+## First revision (R1) on `main`
+
+The files on this branch and the instructions below refer to the earlier reference implementation.
+
 **FAIR-AL: A reproducible active-learning framework for auditing demographic query drift in
 feature-based ASD screening** — manuscript CMPB-D-26-04362 (revision 1), *Computer Methods and
 Programs in Biomedicine*.
